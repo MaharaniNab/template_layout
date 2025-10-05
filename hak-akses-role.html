@@ -1,21 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hak Akses & Role - Fukuryo</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/reset.css">
-<link rel="stylesheet" href="assets/sidebar.css">
-<link rel="stylesheet" href="assets/header.css">
-<link rel="stylesheet" href="assets/dashboard.css">
-<link rel="stylesheet" href="assets/footer.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Role - Fukuryo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+body {
+  font-family: 'Nunito', sans-serif;
+}
 
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.main-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.role-table-container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 20px;
+  overflow-x: auto;
+}
+
+/* HEADER TABLE */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.table-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-header-left select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.table-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-add {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.2s;
+}
+
+.btn-add:hover {
+  background-color: #218838;
+}
+
+#searchInput {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+}
+
+table thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #007bff;
+}
+
+table th, table td {
+  padding: 10px 12px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #ddd;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.btn-action {
+  background: none;
+  border: 1px solid #17a2b8;
+  color: #17a2b8;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100px;
+  transition: 0.2s;
+}
+
+.btn-action:hover {
+  background: #17a2b8;
+  color: #fff;
+}
+
+/* FOOTER TABLE */
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pagination button {
+  border: 1px solid #007bff;
+  background: white;
+  color: #007bff;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pagination button.active {
+  background: #007bff;
+  color: white;
+}
+
+.pagination button:disabled {
+  border-color: #ccc;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.modal-content button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-content .btn-save {
+  background-color: #14b8a6;
+  color: #fff;
+}
+
+.modal-content .btn-cancel {
+  background-color: #ccc;
+  color: #333;
+  margin-left: 10px;
+}
+
+@media (max-width: 768px) {
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .table-header-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+</style>
 </head>
 <body>
 
-<!-- Pastikan user sudah login -->
 <script>
 if(sessionStorage.getItem("isLoggedIn") !== "true"){
   window.location.href = "login.html";
@@ -23,70 +247,70 @@ if(sessionStorage.getItem("isLoggedIn") !== "true"){
 </script>
 
 <div class="layout-row">
-  <!-- Sidebar -->
   <aside class="sidebar" id="sidebar"></aside>
 
-  <!-- Main Area -->
   <main class="main-area">
-    <!-- Header -->
     <nav class="main-header" id="header"></nav>
 
-    <!-- Konten -->
- <section class="main-content">
-    <h3>Hak Akses & Role</h3>
-    <p>Kelola hak akses dan role pengguna di sistem.</p>
+    <section class="main-content">
+      <h3>Manajemen Role</h3>
 
-    <div class="bg-white shadow rounded p-6 mt-6">
-      <form>
-        <!-- Nama Lengkap -->
-        <div class="mb-4">
-          <label class="block font-semibold mb-1">Nama Lengkap</label>
-          <input type="text" placeholder="Nama Lengkap" class="w-full border rounded px-3 py-2">
-        </div>
-
-        <!-- Email -->
-        <div class="mb-4">
-          <label class="block font-semibold mb-1">Alamat Email</label>
-          <input type="email" placeholder="Alamat Email" class="w-full border rounded px-3 py-2">
-        </div>
-
-        <!-- Password -->
-        <div class="mb-4">
-          <label class="block font-semibold mb-1">Password</label>
-          <input type="password" placeholder="Password" class="w-full border rounded px-3 py-2">
-        </div>
-
-        <!-- Role -->
-        <div class="mb-4">
-          <label class="block font-semibold mb-1">Role Pengguna</label>
-          <div class="grid grid-cols-2 gap-2">
-            <label><input type="checkbox" class="mr-2">SUPERADMIN</label>
-            <label><input type="checkbox" class="mr-2">ADMIN</label>
-            <label><input type="checkbox" class="mr-2">BENDAHARA</label>
-            <label><input type="checkbox" class="mr-2">KORLAP</label>
-            <label><input type="checkbox" class="mr-2">JURI</label>
-            <label><input type="checkbox" class="mr-2">USER</label>
+      <div class="role-table-container">
+        <div class="table-header">
+          <div class="table-header-left">
+            Show
+            <select id="entriesSelect">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="all">All</option>
+            </select>
+            entries
+          </div>
+          <div class="table-header-right">
+            <input type="text" id="searchInput" placeholder="Search...">
+            <button class="btn-add" id="openModal"><i class="fa fa-plus"></i> Tambah Role</button>
           </div>
         </div>
 
-        <!-- Verified -->
-        <div class="mb-4">
-          <label class="block font-semibold mb-1">Verified</label>
-          <button type="button" class="bg-red-500 text-white px-4 py-1 rounded">OFF</button>
+        <table id="roleTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Role Pengguna</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="table-footer">
+          <div id="entryInfo">Showing 0 entries</div>
+          <div class="pagination">
+            <button id="prevBtn" disabled>Previous</button>
+            <button id="pageNum" class="active">1</button>
+            <button id="nextBtn" disabled>Next</button>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Submit -->
-        <button type="submit" class="bg-teal-500 text-white px-6 py-2 rounded hover:bg-teal-600">Simpan</button>
-      </form>
-    </div>
-  </section>
-
-    <!-- Footer -->
     <footer id="footer"></footer>
   </main>
 </div>
 
-<!-- Script untuk load komponen dan interaksi sidebar -->
+<!-- Modal Tambah Role -->
+<div class="modal" id="addModal">
+  <div class="modal-content">
+    <h4>Tambah Role Baru</h4>
+    <input type="text" id="roleName" placeholder="Nama role...">
+    <div>
+      <button class="btn-save" id="saveRole">Simpan</button>
+      <button class="btn-cancel" id="cancelModal">Batal</button>
+    </div>
+  </div>
+</div>
+
 <script>
 async function loadComponent(id, url){
   const res = await fetch(url);
@@ -94,48 +318,112 @@ async function loadComponent(id, url){
   document.getElementById(id).innerHTML = html;
 }
 
+// fungsi agar submenu sidebar aktif
+function initSidebarDropdowns() {
+  document.querySelectorAll('.sidebar .has-submenu > a').forEach(menu => {
+    menu.addEventListener('click', e => {
+      e.preventDefault();
+      const submenu = menu.nextElementSibling;
+      submenu.classList.toggle('open');
+    });
+  });
+}
+
 async function initPage(){
-  // Load sidebar, header, footer
   await Promise.all([
     loadComponent('sidebar','components/sidebar.html'),
     loadComponent('header','components/header.html'),
     loadComponent('footer','components/footer.html')
   ]);
 
-  // Atur menu aktif
-  const path = window.location.pathname.split("/").pop();
-  document.querySelectorAll(".nav-link, .nav-sub-link").forEach(link=>{
-    if(link.getAttribute("href") === path){
-      link.classList.add("active");
-      const parent = link.closest(".has-submenu");
-      if(parent) parent.classList.add("menu-open");
+  // setelah sidebar termuat, aktifkan dropdown
+  initSidebarDropdowns();
+
+  const roleTable = document.querySelector("#roleTable tbody");
+  const entryInfo = document.getElementById("entryInfo");
+  const entriesSelect = document.getElementById("entriesSelect");
+  const addModal = document.getElementById("addModal");
+  const openModal = document.getElementById("openModal");
+  const cancelModal = document.getElementById("cancelModal");
+  const saveRole = document.getElementById("saveRole");
+  const roleName = document.getElementById("roleName");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const pageNum = document.getElementById("pageNum");
+
+  let roles = [];
+  let currentPage = 1;
+
+  function updateTable() {
+    roleTable.innerHTML = "";
+
+    let perPage = entriesSelect.value === "all" ? roles.length : parseInt(entriesSelect.value);
+    let start = (currentPage - 1) * perPage;
+    let end = start + perPage;
+    let displayedRoles = roles.slice(start, end);
+
+    displayedRoles.forEach((role, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${start + index + 1}</td>
+        <td>${role}</td>
+        <td><button class="btn-action"><i class="fa fa-gear"></i> Atur</button></td>
+      `;
+      roleTable.appendChild(row);
+    });
+
+    entryInfo.textContent = roles.length === 0
+      ? "Showing 0 entries"
+      : `Showing ${start + 1} to ${Math.min(end, roles.length)} of ${roles.length} entries`;
+
+    let totalPages = Math.ceil(roles.length / perPage);
+    pageNum.textContent = currentPage;
+
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage >= totalPages;
+  }
+
+  entriesSelect.addEventListener("change", () => {
+    currentPage = 1;
+    updateTable();
+  });
+
+  openModal.addEventListener("click", () => {
+    addModal.style.display = "flex";
+    roleName.value = "";
+    roleName.focus();
+  });
+
+  cancelModal.addEventListener("click", () => addModal.style.display = "none");
+
+  saveRole.addEventListener("click", () => {
+    const name = roleName.value.trim();
+    if (name) {
+      roles.push(name);
+      addModal.style.display = "none";
+      updateTable();
+    } else {
+      alert("Nama role tidak boleh kosong!");
     }
   });
 
-  // Toggle submenu sidebar
-  document.querySelectorAll(".nav-item.has-submenu > .nav-link").forEach(link=>{
-    link.addEventListener("click", e=>{
-      e.preventDefault();
-      const parent = link.parentElement;
-      const arrow = link.querySelector(".arrow");
-      parent.classList.toggle("menu-open");
-      arrow?.classList.toggle("rotated");
-    });
+  nextBtn.addEventListener("click", () => {
+    currentPage++;
+    updateTable();
   });
 
-  // Toggle sidebar responsive
-  const sidebar = document.querySelector(".sidebar");
-  const mainArea = document.querySelector(".main-area");
-  const toggleBtn = document.getElementById("sidebarToggle");
-
-  toggleBtn?.addEventListener("click", (e)=>{
-    e.preventDefault();
-    sidebar.classList.toggle("collapsed");
-    mainArea.classList.toggle("collapsed");
+  prevBtn.addEventListener("click", () => {
+    currentPage--;
+    updateTable();
   });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === addModal) addModal.style.display = "none";
+  });
+
+  updateTable();
 }
 
-// Jalankan init setelah DOM siap
 document.addEventListener("DOMContentLoaded", initPage);
 </script>
 </body>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hak Akses & Role - Fukuryo</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/reset.css">
+<link rel="stylesheet" href="assets/sidebar.css">
+<link rel="stylesheet" href="assets/header.css">
+<link rel="stylesheet" href="assets/dashboard.css">
+<link rel="stylesheet" href="assets/footer.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+</head>
+<body>
+
+<!-- Pastikan user sudah login -->
+<script>
+if(sessionStorage.getItem("isLoggedIn") !== "true"){
+  window.location.href = "login.html";
+}
+</script>
+
+<div class="layout-row">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- Main Area -->
+  <main class="main-area">
+    <!-- Header -->
+    <nav class="main-header" id="header"></nav>
+
+    <!-- Konten -->
+ <section class="main-content">
+    <h3>Hak Akses & Role</h3>
+    <p>Kelola hak akses dan role pengguna di sistem.</p>
+
+    <div class="bg-white shadow rounded p-6 mt-6">
+      <form>
+        <!-- Nama Lengkap -->
+        <div class="mb-4">
+          <label class="block font-semibold mb-1">Nama Lengkap</label>
+          <input type="text" placeholder="Nama Lengkap" class="w-full border rounded px-3 py-2">
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="block font-semibold mb-1">Alamat Email</label>
+          <input type="email" placeholder="Alamat Email" class="w-full border rounded px-3 py-2">
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <label class="block font-semibold mb-1">Password</label>
+          <input type="password" placeholder="Password" class="w-full border rounded px-3 py-2">
+        </div>
+
+        <!-- Role -->
+        <div class="mb-4">
+          <label class="block font-semibold mb-1">Role Pengguna</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label><input type="checkbox" class="mr-2">SUPERADMIN</label>
+            <label><input type="checkbox" class="mr-2">ADMIN</label>
+            <label><input type="checkbox" class="mr-2">BENDAHARA</label>
+            <label><input type="checkbox" class="mr-2">KORLAP</label>
+            <label><input type="checkbox" class="mr-2">JURI</label>
+            <label><input type="checkbox" class="mr-2">USER</label>
+          </div>
+        </div>
+
+        <!-- Verified -->
+        <div class="mb-4">
+          <label class="block font-semibold mb-1">Verified</label>
+          <button type="button" class="bg-red-500 text-white px-4 py-1 rounded">OFF</button>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="bg-teal-500 text-white px-6 py-2 rounded hover:bg-teal-600">Simpan</button>
+      </form>
+    </div>
+  </section>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+  </main>
+</div>
+
+<!-- Script untuk load komponen dan interaksi sidebar -->
+<script>
+async function loadComponent(id, url){
+  const res = await fetch(url);
+  const html = await res.text();
+  document.getElementById(id).innerHTML = html;
+}
+
+async function initPage(){
+  // Load sidebar, header, footer
+  await Promise.all([
+    loadComponent('sidebar','components/sidebar.html'),
+    loadComponent('header','components/header.html'),
+    loadComponent('footer','components/footer.html')
+  ]);
+
+  // Atur menu aktif
+  const path = window.location.pathname.split("/").pop();
+  document.querySelectorAll(".nav-link, .nav-sub-link").forEach(link=>{
+    if(link.getAttribute("href") === path){
+      link.classList.add("active");
+      const parent = link.closest(".has-submenu");
+      if(parent) parent.classList.add("menu-open");
+    }
+  });
+
+  // Toggle submenu sidebar
+  document.querySelectorAll(".nav-item.has-submenu > .nav-link").forEach(link=>{
+    link.addEventListener("click", e=>{
+      e.preventDefault();
+      const parent = link.parentElement;
+      const arrow = link.querySelector(".arrow");
+      parent.classList.toggle("menu-open");
+      arrow?.classList.toggle("rotated");
+    });
+  });
+
+  // Toggle sidebar responsive
+  const sidebar = document.querySelector(".sidebar");
+  const mainArea = document.querySelector(".main-area");
+  const toggleBtn = document.getElementById("sidebarToggle");
+
+  toggleBtn?.addEventListener("click", (e)=>{
+    e.preventDefault();
+    sidebar.classList.toggle("collapsed");
+    mainArea.classList.toggle("collapsed");
+  });
+}
+
+// Jalankan init setelah DOM siap
+document.addEventListener("DOMContentLoaded", initPage);
+</script>
+</body>
+</html>

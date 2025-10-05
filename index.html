@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Superadmin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/reset.css">
+<link rel="stylesheet" href="assets/sidebar.css">
+<link rel="stylesheet" href="assets/header.css">
+<link rel="stylesheet" href="assets/dashboard.css">
+<link rel="stylesheet" href="assets/footer.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+<script>
+  // Cek login
+  if(sessionStorage.getItem("isLoggedIn") !== "true"){
+    window.location.href = "login.html";
+  }
+</script>
+
+<div class="layout-row">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- Main Area -->
+  <main class="main-area">
+    <nav class="main-header" id="header"></nav>
+
+    <section class="main-content">
+      <h3>DASHBOARD MANAJEMEN PRODUKSI</h3>
+      <p>Selamat Datang di Sistem Manajemen Produksi Fukuryo</p>
+      <div class="cards">
+        <div class="card blue">Total Karyawan <span>125</span></div>
+        <div class="card green">Total Produksi Hari Ini <span>540 pcs</span></div>
+        <div class="card yellow">Proyek Aktif <span>12</span></div>
+        <div class="card teal">Pesanan Baru <span>8</span></div>
+      </div>
+    </section>
+
+    <footer id="footer"></footer>
+  </main>
+</div>
+
+<script>
+async function loadComponent(id,url){
+  const res = await fetch(url);
+  const html = await res.text();
+  document.getElementById(id).innerHTML = html;
+}
+
+async function initDashboard(){
+  await Promise.all([
+    loadComponent('sidebar','components/sidebar.html'),
+    loadComponent('header','components/header.html'),
+    loadComponent('footer','components/footer.html')
+  ]);
+
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-link, .nav-sub-link").forEach(link=>{
+    if(link.getAttribute("href") === path){
+      link.classList.add("active");
+      const parent = link.closest(".has-submenu");
+      if(parent) parent.classList.add("menu-open");
+    }
+  });
+
+  // Toggle submenu
+  document.querySelectorAll(".nav-item.has-submenu > .nav-link").forEach(link=>{
+    link.addEventListener("click", e=>{
+      e.preventDefault();
+      const parent = link.parentElement;
+      const arrow = link.querySelector(".arrow");
+      parent.classList.toggle("menu-open");
+      arrow?.classList.toggle("rotated");
+    });
+  });
+
+  // Sidebar toggle
+  const sidebar = document.querySelector(".sidebar");
+  const mainArea = document.querySelector(".main-area");
+  const toggleBtn = document.getElementById("sidebarToggle");
+
+  toggleBtn?.addEventListener("click", (e) => {
+    e.preventDefault();
+    sidebar.classList.toggle("collapsed");
+    mainArea.classList.toggle("collapsed");
+  });
+}
+
+// Jalankan saat DOM siap
+document.addEventListener("DOMContentLoaded", initDashboard);
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Superadmin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="layout-row">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <img src="assets/logo.png" alt="Fukuryo Logo" style="height:40px; vertical-align:middle; margin-right:10px;">
+      </div>  
+      <h4>Menu</h4>
+      <ul>
+        <li class="active">
+          <div class="menu-label"><i class="fas fa-home"></i> Dashboard</div>
+        </li>
+        <li class="has-submenu">
+          <div class="menu-label"><i class="fas fa-users-cog"></i> Manajemen Pengguna <span class="submenu-arrow"><i class="fas fa-chevron-down"></i></span></div>
+          <ul class="submenu">
+            <li>Kelola Pengguna</li>
+            <li>Kelola Role</li>
+            <li>Kelola Menu</li>
+          </ul>
+        </li>
+        <li>
+          <div class="menu-label"><i class="fas fa-chart-bar"></i> Manajemen Teknis Lomba</div>
+        </li>
+        <li class="has-submenu">
+          <div class="menu-label"><i class="fas fa-chart-line"></i> Monitoring & Hasil <span class="submenu-arrow"><i class="fas fa-chevron-down"></i></span></div>
+          <ul class="submenu">
+            <li>Hasil Lomba</li>
+            <li>Grafik</li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <div class="menu-label"><i class="fas fa-clipboard-list"></i> Pendaftaran <span class="submenu-arrow"><i class="fas fa-chevron-down"></i></span></div>
+          <ul class="submenu">
+            <li>Pendaftaran Lomba</li>
+            <li>Konfirmasi</li>
+          </ul>
+        </li>
+        <h4>Backup Server</h4>
+        <li>
+          <div class="menu-label"><i class="fas fa-database"></i> Backup Database</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Navbar Header & Main Content in a column -->
+    <div class="main-area">
+      <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" id="sidebarToggle" href="#" role="button"><i class="fas fa-bars"></i></a>
+          </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item dropdown user-menu">
+            <a href="#" class="nav-link dropdown-toggle" id="userDropdown">
+              <img src="https://silobur.id/dist/img/user2-160x160.jpg" class="user-image img-circle elevation-2" alt="User Image">
+              <span class="d-none d-md-inline">maharani</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right" id="userDropdownMenu">
+              <li class="user-header bg-info">
+                <img src="https://silobur.id/dist/img/user2-160x160.jpg" class="img-circle elevation-3" alt="User Image">
+                <p>
+                  maharani
+                  <small>Fukuryo</small>
+                </p>
+              </li>
+              <li class="user-footer">
+                <a href="#" class="btn btn-default btn-flat">Profil</a>
+                <a href="#" class="btn btn-default btn-flat float-right" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Keluar</span></a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="fullscreenBtn" href="#" role="button">
+              <i class="fas fa-expand-arrows-alt"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="content">
+          <h3>DASHBOARD SUPERADMIN</h3>
+          <p>Selamat datang di dashboard superadmin</p>
+
+          <div class="cards">
+            <div class="card blue">Total User <span>100</span></div>
+            <div class="card green">Total Karyawan <span>24</span></div>
+            <div class="card yellow">Karyawan Aktif <span>0</span></div>
+            <div class="card teal">Pendaftaran Hari Ini <span>0</span></div>
+          </div>
+        </div>
+
+        <footer>
+          Copyright  © 2025 IT Fukuryo. All Rights Reserved
+          <span>Version 1.0.0</span>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+  // Sidebar toggle
+  document.getElementById('sidebarToggle').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelector('.sidebar').classList.toggle('collapsed');
+    document.querySelector('.main-content').classList.toggle('full');
+  });
+
+  // Close sidebar when clicking outside
+  document.addEventListener('click', function(e) {
+    const sidebar = document.querySelector('.sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    if (
+      !sidebar.contains(e.target) &&
+      !sidebarToggle.contains(e.target) &&
+      !sidebar.classList.contains('collapsed')
+    ) {
+      sidebar.classList.add('collapsed');
+      document.querySelector('.main-content').classList.add('full');
+    }
+  });
+
+  document.querySelectorAll('.sidebar ul > li').forEach(function(menuItem) {
+    menuItem.addEventListener('click', function(e) {
+      // Only handle clicks on menu-label (not submenu items)
+      if (e.target.closest('.menu-label')) {
+        // Remove active from all
+        document.querySelectorAll('.sidebar ul > li').forEach(function(li) {
+          li.classList.remove('active');
+        });
+        // Set active to clicked
+        menuItem.classList.add('active');
+
+        // Handle submenu toggle
+        if (menuItem.classList.contains('has-submenu')) {
+          // Close other submenus
+          document.querySelectorAll('.sidebar ul > li.has-submenu').forEach(function(li) {
+            if (li !== menuItem) li.classList.remove('open');
+          });
+          menuItem.classList.toggle('open');
+        } else {
+          // Close all submenus if not submenu
+          document.querySelectorAll('.sidebar ul > li.has-submenu').forEach(function(li) {
+            li.classList.remove('open');
+          });
+        }
+      }
+      // Prevent bubbling to document click (so sidebar doesn't close)
+      e.stopPropagation();
+    });
+
+    // Handle submenu item click for active state
+    menuItem.querySelectorAll('.submenu li').forEach(function(subItem) {
+      subItem.addEventListener('click', function(e) {
+        // Remove active from all submenu items
+        document.querySelectorAll('.sidebar .submenu li').forEach(function(li) {
+          li.classList.remove('active');
+        });
+        // Set active to clicked submenu
+        subItem.classList.add('active');
+        // Also set parent menu as active
+        document.querySelectorAll('.sidebar ul > li').forEach(function(li) {
+          li.classList.remove('active');
+        });
+        menuItem.classList.add('active');
+        e.stopPropagation();
+      });
+    });
+  });
+
+  // Toggle user dropdown
+  document.getElementById('userDropdown').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelector('.user-menu').classList.toggle('open');
+  });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.user-menu')) {
+      document.querySelector('.user-menu').classList.remove('open');
+    }
+  });
+
+  // Fullscreen button
+  document.getElementById('fullscreenBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  });
+</script>
+
+</body>
+</html>

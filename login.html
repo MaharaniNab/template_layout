@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Fukuryo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-container">
+  <div class="form-section">
+    <div class="top-bar">
+      <div class="logo-box">
+        <img src="assets/logo.png" alt="Fukuryo Logo" class="logo">
+      </div>
+    </div>
+    <div class="form-box">
+      <p class="welcome">Welcome back!!</p>
+      <h2>Please Sign In</h2>
+      <form id="loginForm">
+        <label>Email address</label>
+        <input type="email" placeholder="Enter email address" required>
+        <label>Password</label>
+        <input type="password" placeholder="Enter password" required>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+    </div>
+  </div>
+  <div class="image-section">
+    <img src="assets/bg.jpg" alt="Company Building">
+  </div>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const email = document.querySelector('input[type="email"]').value;
+  const password = document.querySelector('input[type="password"]').value;
+
+  if(email === "admin@fukuryo.com" && password === "admin123"){
+    sessionStorage.setItem("isLoggedIn","true");
+    window.location.href = "index.html";
+  } else {
+    alert("Email atau password salah!");
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* -------------------- FOOTER -------------------- */
+footer {
+  background: #fff;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+footer span {
+  float: right;
+  color: #777;
+}

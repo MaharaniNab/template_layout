@@ -1,0 +1,155 @@
+/* -------------------- SIDEBAR -------------------- */
+.sidebar {
+  width: 250px;
+  background: #2f3542;
+  color: white;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.sidebar.collapsed {
+  margin-left: -250px;
+}
+
+/* Logo */
+.sidebar .logo {
+  text-align: center;
+  padding: 15px;
+  border-bottom: 1px solid #404854;
+}
+.logo-img {
+  height: 40px;
+}
+
+/* Section title di sidebar */
+.sidebar h4 {
+  padding: 10px 20px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-top: 15px;
+}
+
+/* Navigation */
+.nav-list {
+  list-style: none;
+}
+.nav-item {
+  position: relative;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  color: #dcdcdc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.25s, color 0.25s;
+}
+
+.nav-link i:first-child {
+  width: 20px;
+  text-align: center;
+}
+
+.nav-link p {
+  flex: 2;
+  margin-left: 15px;
+  text-align: left;
+}
+
+.arrow {
+  width: 16px;
+  text-align: right;
+  transition: transform 0.25s ease;
+  transform: rotate(0deg);
+}
+
+.arrow.rotated {
+  transform: rotate(90deg);
+}
+
+.nav-link:not(:has(.arrow))::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+}
+
+/* --- MENU UTAMA AKTIF --- */
+.nav-item.active > .nav-link {
+  background: #17a2b8;
+  color: #fff;
+  border-left: 3px solid #fff;
+}
+.nav-item.active > .nav-link i,
+.nav-item.active > .nav-link .arrow {
+  color: #fff;
+}
+
+/* -------------------- SUBMENU -------------------- */
+.nav-treeview {
+  display: none;
+  background: #3a404d;
+  list-style: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.nav-item.menu-open > .nav-treeview {
+  display: block;
+  animation: slideDown 0.3s ease forwards;
+}
+
+.nav-link, .nav-treeview a {
+  text-decoration: none;
+  color: inherit;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-treeview li {
+  padding: 10px 35px;
+  display: flex;
+  align-items: center;
+  color: #cfd8e3;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-treeview li:hover {
+  background: #17a2b8;
+  color: white;
+}
+.nav-treeview li.active {
+  background: #17a2b8;
+  color: #fff;
+  border-left: 3px solid #fff;
+}
+
+/* Radio buttons */
+.nav-treeview label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.nav-treeview input[type="radio"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cfd8e3;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+.nav-treeview input[type="radio"]:checked {
+  background: #17a2b8;
+  border-color: #fff;
+}
